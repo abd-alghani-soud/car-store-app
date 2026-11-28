@@ -1,6 +1,7 @@
 import 'package:car_store_app/core/services/api_service.dart';
 import 'package:car_store_app/core/services/shared_preferences_service.dart';
 import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
 import '../models/profile_action_response_model.dart';
 import '../models/profile_model.dart';
 //=================== abstract ==================
@@ -24,6 +25,7 @@ abstract class ProfileRemoteDataSource {
 }
 
 //=================== profileRemoteDataSourceImpl ==================
+@Injectable(as: ProfileRemoteDataSource)
 class ProfileRemoteDataSourceImpl extends ProfileRemoteDataSource {
   final ApiService apiService;
 

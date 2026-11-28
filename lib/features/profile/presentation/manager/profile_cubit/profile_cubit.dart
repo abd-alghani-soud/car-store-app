@@ -7,10 +7,12 @@ import 'package:car_store_app/features/profile/domain/usecases/delete_account_us
 import 'package:car_store_app/features/profile/domain/usecases/get_profile_use_case.dart';
 import 'package:car_store_app/features/profile/domain/usecases/update_profile_use_case.dart';
 import 'package:equatable/equatable.dart';
+import 'package:injectable/injectable.dart';
 import 'package:meta/meta.dart';
 
 part 'profile_state.dart';
 
+@lazySingleton
 class ProfileCubit extends Cubit<ProfileState> {
   ProfileCubit({
     required this.getProfileUseCase,

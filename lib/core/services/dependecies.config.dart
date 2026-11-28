@@ -86,6 +86,21 @@ import '../../features/order/domain/usecases/installment_order_use_case.dart'
 import '../../features/order/domain/usecases/rent_order_use_case.dart' as _i867;
 import '../../features/order/presentation/manager/order_cubit/order_cubit.dart'
     as _i665;
+import '../../features/profile/data/datasource/profile_remote_data_source.dart'
+    as _i559;
+import '../../features/profile/data/repositories/profile_repo_impl.dart'
+    as _i988;
+import '../../features/profile/domain/repositories/profile_repo.dart' as _i790;
+import '../../features/profile/domain/usecases/change_password_use_case.dart'
+    as _i590;
+import '../../features/profile/domain/usecases/delete_account_use_case.dart'
+    as _i954;
+import '../../features/profile/domain/usecases/get_profile_use_case.dart'
+    as _i525;
+import '../../features/profile/domain/usecases/update_profile_use_case.dart'
+    as _i540;
+import '../../features/profile/presentation/manager/profile_cubit/profile_cubit.dart'
+    as _i181;
 import '../cubit/theme_cubit.dart' as _i319;
 import '../network/network_checker.dart' as _i387;
 import 'api_service.dart' as _i738;
@@ -125,11 +140,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i242.CarsRemoteDatasource>(
       () => _i242.CarsRemoteDatasourceImp(gh<_i738.ApiService>()),
     );
+    gh.factory<_i559.ProfileRemoteDataSource>(
+      () =>
+          _i559.ProfileRemoteDataSourceImpl(apiService: gh<_i738.ApiService>()),
+    );
     gh.factory<_i744.OrderRemoteDataSource>(
       () => _i744.OrderRemoteDataSourceImpl(apiService: gh<_i738.ApiService>()),
     );
     gh.factory<_i288.CarRepo>(
       () => _i376.CarRepoImp(gh<_i242.CarsRemoteDatasource>()),
+    );
+    gh.factory<_i790.ProfileRepo>(
+      () => _i988.ProfileRepoImpl(
+        profileRemoteDataSource: gh<_i559.ProfileRemoteDataSource>(),
+      ),
     );
     gh.factory<_i713.OrderRepo>(
       () => _i1004.OrderRepoImpl(
@@ -189,6 +213,18 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i692.ToggleFavoriteUseCase>(
       () => _i692.ToggleFavoriteUseCase(gh<_i1005.FavoritesRepo>()),
     );
+    gh.factory<_i590.ChangePasswordUseCase>(
+      () => _i590.ChangePasswordUseCase(profileRepo: gh<_i790.ProfileRepo>()),
+    );
+    gh.factory<_i954.DeleteAccountUseCase>(
+      () => _i954.DeleteAccountUseCase(profileRepo: gh<_i790.ProfileRepo>()),
+    );
+    gh.factory<_i525.GetProfileUseCase>(
+      () => _i525.GetProfileUseCase(profileRepo: gh<_i790.ProfileRepo>()),
+    );
+    gh.factory<_i540.UpdateProfileUseCase>(
+      () => _i540.UpdateProfileUseCase(profileRepo: gh<_i790.ProfileRepo>()),
+    );
     gh.factory<_i571.CreateBrandUsecase>(
       () => _i571.CreateBrandUsecase(gh<_i656.BrandRepo>()),
     );
@@ -230,6 +266,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i867.RentOrderUseCase>(
       () => _i867.RentOrderUseCase(orderRepo: gh<_i713.OrderRepo>()),
+    );
+    gh.lazySingleton<_i181.ProfileCubit>(
+      () => _i181.ProfileCubit(
+        getProfileUseCase: gh<_i525.GetProfileUseCase>(),
+        changePasswordUseCase: gh<_i590.ChangePasswordUseCase>(),
+        deleteAccountUseCase: gh<_i954.DeleteAccountUseCase>(),
+        updateProfileUseCase: gh<_i540.UpdateProfileUseCase>(),
+      ),
     );
     gh.lazySingleton<_i950.BrandsBloc>(
       () => _i950.BrandsBloc(

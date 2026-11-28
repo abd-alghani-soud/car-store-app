@@ -4,8 +4,10 @@ import 'package:car_store_app/features/profile/domain/entities/profile_action_re
 import 'package:car_store_app/features/profile/domain/entities/profile_entity.dart';
 import 'package:car_store_app/features/profile/domain/repositories/profile_repo.dart';
 import 'package:dartz/dartz.dart';
+import 'package:injectable/injectable.dart';
 import '../../../../core/error/exceptions.dart';
 
+@Injectable(as: ProfileRepo)
 class ProfileRepoImpl extends ProfileRepo {
   final ProfileRemoteDataSource profileRemoteDataSource;
 
