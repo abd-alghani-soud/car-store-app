@@ -14,11 +14,11 @@ abstract class ProfileRemoteDataSource {
     required String newPassword,
   });
 
-  Future<ProfileActionResponseModel> updateProfileDataSource(
+  Future<ProfileActionResponseModel> updateProfileDataSource({
     String? fullName,
     String? address,
     String? phoneNumber,
-  );
+  });
 
   Future<ProfileActionResponseModel> deleteAccountDataSource();
 }
@@ -83,11 +83,11 @@ class ProfileRemoteDataSourceImpl extends ProfileRemoteDataSource {
 
   //=================== UpdateProfileDataSource ==================
   @override
-  Future<ProfileActionResponseModel> updateProfileDataSource(
+  Future<ProfileActionResponseModel> updateProfileDataSource({
     String? fullName,
     String? address,
     String? phoneNumber,
-  ) async {
+  }) async {
     final token = SharedPreferencesService.getToken();
     final data = await apiService.put(
       endPoint: 'Auth/update-profile',

@@ -8,11 +8,15 @@ class UpdateProfileUseCase {
 
   UpdateProfileUseCase({required this.profileRepo});
 
-  Future<Either<Failure, ProfileActionResponseEntity>> call(
+  Future<Either<Failure, ProfileActionResponseEntity>> call({
     String? fullName,
     String? address,
     String? phoneNumber,
-  ) async {
-    return await profileRepo.updateProfileRepo(fullName, address, phoneNumber);
+  }) async {
+    return await profileRepo.updateProfileRepo(
+      fullName: fullName,
+      address: address,
+      phoneNumber: phoneNumber,
+    );
   }
 }

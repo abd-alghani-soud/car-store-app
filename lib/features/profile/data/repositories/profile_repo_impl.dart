@@ -59,16 +59,16 @@ class ProfileRepoImpl extends ProfileRepo {
 
   //================== UpdateProfileRepo ==========================
   @override
-  Future<Either<Failure, ProfileActionResponseEntity>> updateProfileRepo(
+  Future<Either<Failure, ProfileActionResponseEntity>> updateProfileRepo({
     String? fullName,
     String? address,
     String? phoneNumber,
-  ) async {
+  }) async {
     try {
       final response = await profileRemoteDataSource.updateProfileDataSource(
-        fullName,
-        address,
-        phoneNumber,
+        fullName: fullName,
+        address: address,
+        phoneNumber: phoneNumber,
       );
       return Right(response);
     } on ServerException catch (e) {

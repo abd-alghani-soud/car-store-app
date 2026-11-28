@@ -14,11 +14,11 @@ abstract class ProfileRepo {
   });
 
   //=========================updateProfile============================
-  Future<Either<Failure, ProfileActionResponseEntity>> updateProfileRepo(
+  Future<Either<Failure, ProfileActionResponseEntity>> updateProfileRepo({
     String? fullName,
     String? address,
     String? phoneNumber,
-  );
+  });
 
   //=========================deleteAccountRepo======================
   Future<Either<Failure, ProfileActionResponseEntity>> deleteAccountRepo();
