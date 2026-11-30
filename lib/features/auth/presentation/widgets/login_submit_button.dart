@@ -1,5 +1,6 @@
 import 'package:car_store_app/core/enums/status_enum.dart';
 import 'package:car_store_app/core/route/app_route.dart';
+import 'package:car_store_app/core/services/dependecies.dart';
 import 'package:car_store_app/core/services/shared_preferences_service.dart';
 import 'package:car_store_app/core/widgets/error_message_widget.dart';
 import 'package:car_store_app/core/widgets/loading_widget.dart';
@@ -11,19 +12,14 @@ import '../../../../core/constants/my_color.dart';
 import '../../../../core/widgets/main_button.dart';
 
 class LoginSubmitButton extends StatelessWidget {
-  const LoginSubmitButton({
-    super.key,
-    required this.authCubit,
-    required this.onPressed,
-  });
+  const LoginSubmitButton({super.key, required this.onPressed});
 
-  final AuthCubit authCubit;
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<AuthCubit, AuthState>(
-      bloc: authCubit,
+      bloc: getIt<AuthCubit>(),
       listener: (context, state) async {
         if (state.loginStatus == StatusEnum.success) {
           if (state.loginInf != null && state.loginInf!.token.isNotEmpty) {
