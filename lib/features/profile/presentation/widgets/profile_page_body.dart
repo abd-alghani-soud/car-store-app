@@ -19,6 +19,9 @@ class ProfilePageBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<ProfileCubit, ProfileState>(
       bloc: getIt<ProfileCubit>(),
+      listenWhen: (previous, current) {
+        return previous.deleteAccountStatus != current.deleteAccountStatus;
+      },
       listener: (context, state) {
         if (state.deleteAccountStatus == StatusEnum.success) {
           showSnackBar(
@@ -27,7 +30,7 @@ class ProfilePageBody extends StatelessWidget {
             iconColor: Colors.green,
             context: context,
           );
-          GoRouter.of(context).go(AppRoute.kSignupPage);
+          GoRouter.of(context).go(AppRoute.kLoginPage);
         }
         if (state.deleteAccountStatus == StatusEnum.failure) {
           showSnackBar(

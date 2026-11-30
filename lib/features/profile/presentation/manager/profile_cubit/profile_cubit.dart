@@ -1,5 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:car_store_app/core/enums/status_enum.dart';
+import 'package:car_store_app/core/services/dependecies.dart';
+import 'package:car_store_app/core/services/shared_preferences_service.dart';
+import 'package:car_store_app/features/auth/presentation/manager/auth_cubit/auth_cubit.dart';
 import 'package:car_store_app/features/profile/domain/entities/profile_action_response_entity.dart';
 import 'package:car_store_app/features/profile/domain/entities/profile_entity.dart';
 import 'package:car_store_app/features/profile/domain/usecases/change_password_use_case.dart';
@@ -124,7 +127,9 @@ class ProfileCubit extends Cubit<ProfileState> {
           ),
         );
       },
-      (response) {
+      (response) async {
+        await SharedPreferencesService.removeToken();
+        getIt<AuthCubit>().resetAuthState();
         emit(
           state.copyWith(
             deleteAccountStatus: StatusEnum.success,

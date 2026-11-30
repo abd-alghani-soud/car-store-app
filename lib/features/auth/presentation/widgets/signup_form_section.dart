@@ -14,7 +14,6 @@ class SignupFormSection extends StatefulWidget {
 }
 
 class _SignupFormSectionState extends State<SignupFormSection> {
-  late AuthCubit authCubit;
   final _fromKey = GlobalKey<FormState>();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
@@ -23,14 +22,7 @@ class _SignupFormSectionState extends State<SignupFormSection> {
   final TextEditingController _fullNameController = TextEditingController();
 
   @override
-  void initState() {
-    authCubit = getIt.get<AuthCubit>();
-    super.initState();
-  }
-
-  @override
   void dispose() {
-    authCubit.close();
     _emailController.dispose();
     _passwordController.dispose();
     _phoneController.dispose();
@@ -124,10 +116,9 @@ class _SignupFormSectionState extends State<SignupFormSection> {
           ),
           SizedBox(height: 62),
           SignupSubmitButton(
-            authCubit: authCubit,
             onPressed: () {
               if (_fromKey.currentState!.validate()) {
-                authCubit.signup(
+                getIt<AuthCubit>().signup(
                   fullName: _fullNameController.text,
                   email: _emailController.text,
                   password: _passwordController.text,

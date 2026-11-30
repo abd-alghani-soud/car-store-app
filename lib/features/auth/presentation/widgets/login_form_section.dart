@@ -14,20 +14,12 @@ class LoginFormSection extends StatefulWidget {
 }
 
 class _LoginFormSectionState extends State<LoginFormSection> {
-  late AuthCubit authCubit;
   final _fromKey = GlobalKey<FormState>();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
   @override
-  void initState() {
-    authCubit = getIt.get<AuthCubit>();
-    super.initState();
-  }
-
-  @override
   void dispose() {
-    authCubit.close();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
@@ -72,10 +64,9 @@ class _LoginFormSectionState extends State<LoginFormSection> {
           ),
           SizedBox(height: 62),
           LoginSubmitButton(
-            authCubit: authCubit,
             onPressed: () {
               if (_fromKey.currentState!.validate()) {
-                authCubit.login(
+                getIt<AuthCubit>().login(
                   email: _emailController.text,
                   password: _passwordController.text,
                 );

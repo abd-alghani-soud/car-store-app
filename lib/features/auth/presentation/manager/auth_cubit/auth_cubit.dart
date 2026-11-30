@@ -81,4 +81,8 @@ class AuthCubit extends Cubit<AuthState> {
       },
     );
   }
+
+  void resetAuthState() {
+    emit(AuthState());
+  }
 }
