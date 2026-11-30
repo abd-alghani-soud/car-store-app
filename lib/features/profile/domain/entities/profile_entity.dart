@@ -1,10 +1,10 @@
 class ProfileEntity {
-  final int userId;
-  final String fullName;
-  final String email;
-  final String phone;
-  final String address;
-  final String role;
+  final int? userId;
+  final String? fullName;
+  final String? email;
+  final String? phone;
+  final String? address;
+  final String? role;
   final DateTime? createdAt;
 
   ProfileEntity({

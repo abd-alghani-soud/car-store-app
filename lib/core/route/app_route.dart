@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 
 abstract class AppRoute {
+  static const kLoginPage = '/';
   static const kSignupPage = '/signupPage';
   static const kHomePage = '/homePage';
   static const kMainPage = '/mainPage';
@@ -23,7 +24,7 @@ abstract class AppRoute {
 
   static final router = GoRouter(
     routes: [
-      GoRoute(path: '/', builder: (context, state) => LoginPage()),
+      GoRoute(path: kLoginPage, builder: (context, state) => LoginPage()),
       GoRoute(path: kSignupPage, builder: (context, state) => SignupPage()),
       GoRoute(path: kHomePage, builder: (context, state) => HomePage()),
       GoRoute(path: kMainPage, builder: (context, state) => MainPage()),
