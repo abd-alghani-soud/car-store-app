@@ -60,6 +60,9 @@ class _InstallmentFormWidgetState extends State<InstallmentFormWidget> {
         const SizedBox(height: 12),
         BlocConsumer<OrderCubit, OrderState>(
           bloc: widget.orderCubit,
+          listenWhen: (previous, current) {
+            return previous.installmentOrderStatus != current.installmentOrderStatus;
+          },
           listener: (context, state) {
             if (state.installmentOrderStatus == StatusEnum.success) {
               showSnackBar(
@@ -73,7 +76,7 @@ class _InstallmentFormWidgetState extends State<InstallmentFormWidget> {
             }
             if (state.installmentOrderStatus == StatusEnum.failure) {
               showSnackBar(
-                message: state.errMessage ?? 'someThing went wrong!',
+                message: state.errMessage ?? 'something went wrong!',
                 icon: Icons.cancel_outlined,
                 iconColor: Colors.red,
                 context: context,
@@ -94,9 +97,9 @@ class _InstallmentFormWidgetState extends State<InstallmentFormWidget> {
               );
             }
             if (state.installmentOrderStatus == StatusEnum.loading) {
-              return Center(child: LoadingWidget());
+              return const Center(child: LoadingWidget());
             }
-            return SizedBox();
+            return const SizedBox();
           },
         ),
       ],

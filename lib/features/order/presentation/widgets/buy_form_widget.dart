@@ -35,11 +35,11 @@ class _BuyFormWidgetState extends State<BuyFormWidget> {
   Widget build(BuildContext context) {
     return ListView(
       children: [
-        Text(
+        const Text(
           "Buy details",
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
-        SizedBox(height: 12),
+        const SizedBox(height: 12),
         MainTextField(
           controller: _notesController,
           label: 'Notes user',
@@ -47,9 +47,12 @@ class _BuyFormWidgetState extends State<BuyFormWidget> {
           fillColor: MyColor.inputFill,
           borderColor: MyColor.primaryColor,
         ),
-        SizedBox(height: 20),
+        const SizedBox(height: 20),
         BlocConsumer<OrderCubit, OrderState>(
           bloc: widget.orderCubit,
+          listenWhen: (previous, current) {
+            return previous.buyOrderStatus != current.buyOrderStatus;
+          },
           listener: (context, state) {
             if (state.buyOrderStatus == StatusEnum.success) {
               showSnackBar(
@@ -62,7 +65,7 @@ class _BuyFormWidgetState extends State<BuyFormWidget> {
             }
             if (state.buyOrderStatus == StatusEnum.failure) {
               showSnackBar(
-                message: state.errMessage ?? 'someThing went wrong!',
+                message: state.errMessage ?? 'something went wrong!',
                 icon: Icons.cancel_outlined,
                 iconColor: Colors.red,
                 context: context,
@@ -88,9 +91,9 @@ class _BuyFormWidgetState extends State<BuyFormWidget> {
               );
             }
             if (state.buyOrderStatus == StatusEnum.loading) {
-              return Center(child: LoadingWidget());
+              return const Center(child: LoadingWidget());
             }
-            return SizedBox();
+            return const SizedBox();
           },
         ),
       ],

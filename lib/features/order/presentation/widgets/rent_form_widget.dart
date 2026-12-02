@@ -65,6 +65,9 @@ class _RentFormWidgetState extends State<RentFormWidget> {
   Widget build(BuildContext context) {
     return BlocListener<OrderCubit, OrderState>(
       bloc: widget.orderCubit,
+      listenWhen: (previous, current) {
+        return previous.rentOrderStatus != current.rentOrderStatus;
+      },
       listener: (context, state) {
         if (state.rentOrderStatus == StatusEnum.success) {
           showSnackBar(
@@ -81,7 +84,7 @@ class _RentFormWidgetState extends State<RentFormWidget> {
         }
         if (state.rentOrderStatus == StatusEnum.failure) {
           showSnackBar(
-            message: state.errMessage ?? 'someThing went wrong!',
+            message: state.errMessage ?? 'something went wrong!',
             icon: Icons.cancel_outlined,
             iconColor: Colors.red,
             context: context,
