@@ -1,4 +1,6 @@
 import 'package:car_store_app/core/constants/my_color.dart';
+import 'package:car_store_app/core/services/dependecies.dart';
+import 'package:car_store_app/features/favorites/presentation/bloc/favorite_bloc.dart';
 import 'package:car_store_app/features/favorites/presentation/pages/favorite_page.dart';
 import 'package:car_store_app/features/home/presentation/pages/home_page.dart';
 import 'package:car_store_app/features/profile/presentation/pages/profile_page.dart';
@@ -21,6 +23,12 @@ class _MainPageState extends State<MainPage> {
     MyOrderPage(),
     ProfilePage(),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    getIt<FavoriteBloc>().add(GetMyFavoritesEvent());
+  }
 
   @override
   void dispose() {

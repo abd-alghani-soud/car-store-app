@@ -19,6 +19,9 @@ class SignupSubmitButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<AuthCubit, AuthState>(
       bloc: getIt<AuthCubit>(),
+      listenWhen: (previous, current) {
+        return previous.signupStatus != current.signupStatus;
+      },
       listener: (context, state) {
         if (state.signupStatus == StatusEnum.success) {
           GoRouter.of(context).go(AppRoute.kLoginPage);
@@ -28,14 +31,14 @@ class SignupSubmitButton extends StatelessWidget {
         final bool isLoading = state.signupStatus == StatusEnum.loading;
 
         if (isLoading) {
-          return LoadingWidget();
+          return const LoadingWidget();
         }
 
         return Column(
           children: [
-            if (state.signupStatus == StatusEnum.failure) ...[
+            if (state.signupStatus == StatusEnum.failure && state.messageError != null) ...[
               ErrorMessageWidget(messageError: state.messageError!),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
             ],
             MainButton(
               width: 330,
