@@ -11,19 +11,30 @@ void showSnackBar({
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        backgroundColor: MyColor.background,
+        elevation: 6,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+        backgroundColor: MyColor.cardColor,
+        margin: const EdgeInsets.all(16),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         content: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            SizedBox(
-              width: 300,
+            Icon(icon, color: iconColor, size: 22),
+            const SizedBox(width: 12),
+            Expanded(
               child: Text(
                 message,
-                style: TextStyle(color: MyColor.textPrimary),
+                style: const TextStyle(
+                  color: MyColor.textPrimary,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                ),
+                maxLines: 3,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            Icon(icon, color: iconColor),
           ],
         ),
       ),

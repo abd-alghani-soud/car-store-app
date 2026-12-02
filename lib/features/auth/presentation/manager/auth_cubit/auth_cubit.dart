@@ -54,6 +54,7 @@ class AuthCubit extends Cubit<AuthState> {
             signupStatus: StatusEnum.success,
           ),
         );
+        emit(state.copyWith(signupStatus: StatusEnum.initial));
       },
     );
   }
@@ -78,6 +79,7 @@ class AuthCubit extends Cubit<AuthState> {
         emit(
           state.copyWith(loginInf: loginInf, loginStatus: StatusEnum.success),
         );
+        emit(state.copyWith(loginStatus: StatusEnum.initial));
       },
     );
   }
