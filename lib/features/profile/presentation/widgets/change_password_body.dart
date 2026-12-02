@@ -4,8 +4,10 @@ import 'package:car_store_app/core/constants/my_color.dart';
 import 'package:car_store_app/core/enums/status_enum.dart';
 import 'package:car_store_app/core/route/app_route.dart';
 import 'package:car_store_app/core/services/dependecies.dart';
+import 'package:car_store_app/core/services/shared_preferences_service.dart';
 import 'package:car_store_app/core/widgets/loading_widget.dart';
 import 'package:car_store_app/core/widgets/main_text_field.dart';
+import 'package:car_store_app/features/auth/presentation/manager/auth_cubit/auth_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -20,7 +22,7 @@ class ChangePasswordBody extends StatefulWidget {
 }
 
 class _ChangePasswordBodyState extends State<ChangePasswordBody> {
-  final _fromKey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
   final TextEditingController _oldPasswordController = TextEditingController();
   final TextEditingController _newPasswordController = TextEditingController();
   final TextEditingController _confirmPasswordController =
@@ -37,11 +39,11 @@ class _ChangePasswordBodyState extends State<ChangePasswordBody> {
   @override
   Widget build(BuildContext context) {
     return Form(
-      key: _fromKey,
+      key: _formKey,
       child: ListView(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         children: [
-          SizedBox(height: 120),
+          const SizedBox(height: 120),
           MainTextField(
             controller: _oldPasswordController,
             validator: (value) {
@@ -52,7 +54,7 @@ class _ChangePasswordBodyState extends State<ChangePasswordBody> {
             hint: 'Old Password',
             isPassword: true,
           ),
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
           MainTextField(
             controller: _newPasswordController,
             validator: (value) {
@@ -63,7 +65,7 @@ class _ChangePasswordBodyState extends State<ChangePasswordBody> {
             hint: 'New Password',
             isPassword: true,
           ),
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
           MainTextField(
             controller: _confirmPasswordController,
             validator: (value) {
@@ -77,22 +79,32 @@ class _ChangePasswordBodyState extends State<ChangePasswordBody> {
             hint: 'Confirm Password',
             isPassword: true,
           ),
-          SizedBox(height: 32),
+          const SizedBox(height: 32),
           BlocConsumer<ProfileCubit, ProfileState>(
             bloc: getIt<ProfileCubit>(),
-            listener: (context, state) {
+            listenWhen: (previous, current) {
+              return previous.changePasswordStatus != current.changePasswordStatus;
+            },
+            listener: (context, state) async {
               if (state.changePasswordStatus == StatusEnum.success) {
-                showSnackBar(
-                  message: state.profileActionResponse!.message,
-                  icon: Icons.offline_pin_outlined,
-                  iconColor: Colors.green,
-                  context: context,
-                );
-                GoRouter.of(context).go(AppRoute.kLoginPage);
+                _oldPasswordController.clear();
+                _newPasswordController.clear();
+                _confirmPasswordController.clear();
+                await SharedPreferencesService.removeToken();
+                getIt<AuthCubit>().resetAuthState();
+                if (context.mounted) {
+                  showSnackBar(
+                    message: state.profileActionResponse?.message ?? 'Password changed successfully',
+                    icon: Icons.offline_pin_outlined,
+                    iconColor: Colors.green,
+                    context: context,
+                  );
+                  GoRouter.of(context).go(AppRoute.kLoginPage);
+                }
               }
               if (state.changePasswordStatus == StatusEnum.failure) {
                 showSnackBar(
-                  message: state.errMessage ?? 'some thing went wrong!',
+                  message: state.errMessage ?? 'something went wrong!',
                   icon: Icons.cancel_outlined,
                   iconColor: Colors.red,
                   context: context,
@@ -111,22 +123,19 @@ class _ChangePasswordBodyState extends State<ChangePasswordBody> {
                   fontSize: 12,
                   borderRadius: BorderRadius.circular(18),
                   onPressed: () {
-                    if (_fromKey.currentState!.validate()) {
+                    if (_formKey.currentState!.validate()) {
                       getIt<ProfileCubit>().changePassword(
                         oldPassword: _oldPasswordController.text,
                         newPassword: _newPasswordController.text,
                       );
-                      _newPasswordController.clear();
-                      _oldPasswordController.clear();
-                      _confirmPasswordController.clear();
                     }
                   },
                 );
               }
               if (state.changePasswordStatus == StatusEnum.loading) {
-                return LoadingWidget();
+                return const LoadingWidget();
               }
-              return SizedBox();
+              return const SizedBox();
             },
           ),
         ],
