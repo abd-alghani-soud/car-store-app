@@ -21,7 +21,6 @@ class FavoriteBloc extends Bloc<FavoriteEvent, FavoriteState> {
     on<GetMyFavoritesEvent>((event, emit) async {
       emit(state.copyWith(
         getMyFavoritesStatus: StatusEnum.loading,
-        toggleFavoriteStatus: StatusEnum.initial,
       ));
       final result = await getMyFavoritesUseCase();
       result.fold(
@@ -29,14 +28,12 @@ class FavoriteBloc extends Bloc<FavoriteEvent, FavoriteState> {
           state.copyWith(
             messageError: l.message,
             getMyFavoritesStatus: StatusEnum.failure,
-            toggleFavoriteStatus: StatusEnum.initial,
           ),
         ),
         (favorites) => emit(
           state.copyWith(
             favorites: favorites,
             getMyFavoritesStatus: StatusEnum.success,
-            toggleFavoriteStatus: StatusEnum.initial,
           ),
         ),
       );

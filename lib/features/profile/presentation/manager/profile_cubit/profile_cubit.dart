@@ -78,6 +78,7 @@ class ProfileCubit extends Cubit<ProfileState> {
             profileActionResponse: response,
           ),
         );
+        emit(state.copyWith(changePasswordStatus: StatusEnum.initial));
       },
     );
   }
@@ -110,6 +111,7 @@ class ProfileCubit extends Cubit<ProfileState> {
             profileActionResponse: response,
           ),
         );
+        emit(state.copyWith(updateProfileStatus: StatusEnum.initial));
       },
     );
   }
@@ -120,6 +122,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     final result = await deleteAccountUseCase.call();
     result.fold(
       (failure) {
+        // print('ffffffffffffffffffffff $failure');
         emit(
           state.copyWith(
             deleteAccountStatus: StatusEnum.failure,
@@ -136,6 +139,7 @@ class ProfileCubit extends Cubit<ProfileState> {
             profileActionResponse: response,
           ),
         );
+        emit(state.copyWith(deleteAccountStatus: StatusEnum.initial));
       },
     );
   }

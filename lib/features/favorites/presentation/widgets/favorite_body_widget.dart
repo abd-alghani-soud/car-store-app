@@ -15,6 +15,9 @@ class FavoriteBodyWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<FavoriteBloc, FavoriteState>(
       bloc: getIt<FavoriteBloc>(),
+      listenWhen: (previous, current) {
+        return previous.toggleFavoriteStatus != current.toggleFavoriteStatus;
+      },
       listener: (context, state) {
         if (state.toggleFavoriteStatus == StatusEnum.success) {
           ScaffoldMessenger.of(context).showSnackBar(
