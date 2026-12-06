@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../constants/my_color.dart';
 
 void showSnackBar({
   required String message,
@@ -7,16 +6,19 @@ void showSnackBar({
   required Color iconColor,
   required BuildContext context,
 }) {
+  final surfaceColor = Theme.of(context).colorScheme.surface;
+  final textColor = Theme.of(context).colorScheme.onSurface;
+
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        elevation: 6,
+        elevation: 8,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
         ),
-        backgroundColor: MyColor.cardColor,
+        backgroundColor: surfaceColor,
         margin: const EdgeInsets.all(16),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         content: Row(
@@ -26,8 +28,8 @@ void showSnackBar({
             Expanded(
               child: Text(
                 message,
-                style: const TextStyle(
-                  color: MyColor.textPrimary,
+                style: TextStyle(
+                  color: textColor,
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
                 ),
