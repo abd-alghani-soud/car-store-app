@@ -22,6 +22,8 @@ class OnboardingSlideWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 24.w),
       child: Column(
@@ -58,7 +60,7 @@ class OnboardingSlideWidget extends StatelessWidget {
             style: TextStyle(
               fontSize: 26.sp,
               fontWeight: FontWeight.bold,
-              color: MyColor.textPrimary,
+              color: onSurface,
               letterSpacing: 0.5,
             ),
           ).animate().fadeIn(delay: 200.ms).slideY(begin: 0.2, end: 0),

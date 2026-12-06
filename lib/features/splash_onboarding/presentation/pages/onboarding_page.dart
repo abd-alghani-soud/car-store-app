@@ -52,12 +52,12 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   @override
   Widget build(BuildContext context) {
+    final dividerColor = Theme.of(context).dividerColor;
+
     return Scaffold(
-      backgroundColor: MyColor.background,
       body: SafeArea(
         child: Column(
           children: [
-            // Skip button
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
               child: Row(
@@ -78,7 +78,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 ],
               ),
             ),
-            // PageView slider
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
@@ -93,7 +92,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 },
               ),
             ),
-            // Indicators and Button
             Padding(
               padding: EdgeInsets.all(24.r),
               child: Column(
@@ -110,7 +108,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         decoration: BoxDecoration(
                           color: _currentIndex == index
                               ? MyColor.accentBlue
-                              : MyColor.borderColor,
+                              : dividerColor,
                           borderRadius: BorderRadius.circular(4.r),
                         ),
                       ),
