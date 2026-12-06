@@ -1,17 +1,22 @@
-# car_store_app
+# Car Store App
 
-A new Flutter project.
+تطبيق موبايل مبني بـ **Flutter** لعرض السيارات واستعراض تفاصيلها وحجوزاتها بشكل سلس.
 
-## Getting Started
+## ✨ المميزات الحالية (Features)
+- **استعراض السيارات:** تصفح قائمة السيارات المتاحة والبحث أو الفلترة حسب الفئة والسعر والمواصفات.
+- **تفاصيل السيارة:** عرض المواصفات الكاملة والصور والمعلومات الأساسية لكل سيارة.
+- **المفضلة / السلة:** حفظ السيارات المفضلة أو متابعة طلبات الحجز والشراء.
+- **واجهة متجاوبة:** تصميم مرن يدعم مختلف أحجام الشاشات مع تجربة استخدام سريعة.
 
-This project is a starting point for a Flutter application.
+## 🛠️ التقنيات المستخدمة
+- **Flutter & Dart**
+- **إدارة الحالة:** `[BLoC / Cubit / Provider]`
+- **الشبكة والبيانات:** `[REST API / Dio / Firebase / Local Storage]`
 
-A few resources to get you started if this is your first Flutter project:
+## 🚀 تشغيل المشروع محلياً
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+git clone [https://github.com/abd-alghani-soud/car-store-app.git](https://github.com/abd-alghani-soud/car-store-app.git)
+cd car-store-app
+flutter pub get
+flutter run
