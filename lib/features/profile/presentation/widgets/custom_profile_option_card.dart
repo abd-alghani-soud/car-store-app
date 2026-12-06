@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../../core/constants/my_color.dart';
 
 class CustomProfileOptionCard extends StatelessWidget {
   final String title;
@@ -7,6 +6,7 @@ class CustomProfileOptionCard extends StatelessWidget {
   final Color? textColor;
 
   const CustomProfileOptionCard({
+    super.key,
     required this.title,
     required this.onTap,
     this.textColor,
@@ -14,11 +14,14 @@ class CustomProfileOptionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = textColor ?? MyColor.textPrimary;
+    final surfaceColor = Theme.of(context).colorScheme.surface;
+    final color = textColor ?? Theme.of(context).colorScheme.onSurface;
 
     return Material(
-      color: MyColor.inputFill,
+      color: surfaceColor,
       borderRadius: BorderRadius.circular(18),
+      elevation: 1,
+      shadowColor: Colors.black.withOpacity(0.04),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(18),
@@ -29,7 +32,14 @@ class CustomProfileOptionCard extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(title, style: TextStyle(color: color, fontSize: 15)),
+              Text(
+                title,
+                style: TextStyle(
+                  color: color,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
               Icon(Icons.arrow_forward_ios_sharp, size: 16, color: color),
             ],
           ),

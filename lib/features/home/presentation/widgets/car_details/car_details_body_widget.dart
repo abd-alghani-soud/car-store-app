@@ -3,6 +3,7 @@ import 'package:car_store_app/features/home/presentation/widgets/car_details/car
 import 'package:car_store_app/features/home/presentation/widgets/car_details/car_info_header_widget.dart';
 import 'package:car_store_app/features/home/presentation/widgets/car_details/car_specs_grid_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 class CarDetailsBodyWidget extends StatelessWidget {
   final Map<String, dynamic> carData;
@@ -35,6 +36,6 @@ class CarDetailsBodyWidget extends StatelessWidget {
           const SizedBox(height: 30),
         ],
       ),
-    );
+    ).animate().fadeIn(duration: 400.ms, curve: Curves.easeOut).slideY(begin: 0.05, end: 0);
   }
 }

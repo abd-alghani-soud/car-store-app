@@ -35,11 +35,14 @@ class _InstallmentFormWidgetState extends State<InstallmentFormWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final inputBg = Theme.of(context).inputDecorationTheme.fillColor ?? MyColor.inputFill;
+
     return ListView(
       children: [
-        const Text(
+        Text(
           "installment details",
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: onSurface),
         ),
         const SizedBox(height: 12),
         MainTextField(
@@ -47,14 +50,14 @@ class _InstallmentFormWidgetState extends State<InstallmentFormWidget> {
           keyboardType: TextInputType.number,
           label: 'installment month',
           borderColor: MyColor.primaryColor,
-          fillColor: MyColor.inputFill,
+          fillColor: inputBg,
         ),
         const SizedBox(height: 12),
         MainTextField(
           controller: _notesController,
           label: 'Notes user',
           hint: '(Optional)',
-          fillColor: MyColor.inputFill,
+          fillColor: inputBg,
           borderColor: MyColor.primaryColor,
         ),
         const SizedBox(height: 12),

@@ -3,11 +3,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../constants/my_color.dart';
 import '../extensions/context_extensions.dart';
 import '../extensions/widget_extensions.dart';
 
 class MainTextField extends StatefulWidget {
-  const MainTextField({super.key,
+  const MainTextField({
+    super.key,
     this.hintTextStyle,
     this.borderColor,
     this.onChanged,
@@ -41,7 +43,8 @@ class MainTextField extends StatefulWidget {
     this.text,
     this.hasPoint = false,
     this.code,
-    this.countryCode});
+    this.countryCode,
+  });
 
   final ValueNotifier<String>? code;
   final ValueNotifier<String>? countryCode;
@@ -105,42 +108,57 @@ class _MainTextFieldState extends State<MainTextField>
 
   @override
   Widget build(BuildContext context) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      if (widget.text != null)
-        Text(widget.text!,
-            style: context.textTheme.bodyLarge
-                ?.copyWith(fontSize: 12, fontWeight: FontWeight.bold)),
-      if (widget.text != null) 7.verticalSpace,
-      ValueListenableBuilder(
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final defaultFillColor = Theme.of(context).inputDecorationTheme.fillColor ??
+        (Theme.of(context).brightness == Brightness.dark
+            ? const Color(0xFF1E293B)
+            : MyColor.inputFill);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (widget.text != null)
+          Text(
+            widget.text!,
+            style: context.textTheme.bodyLarge?.copyWith(
+              fontSize: 12.sp,
+              fontWeight: FontWeight.bold,
+              color: onSurface,
+            ),
+          ),
+        if (widget.text != null) 7.verticalSpace,
+        ValueListenableBuilder(
           valueListenable: _obscure,
           builder: (context, obsecureValue, _) {
             return TextFormField(
               onTapOutside: (s) {
                 FocusScope.of(context).unfocus();
               },
-              style: context.textTheme.headlineLarge?.copyWith(
-                  color: widget.enabled
-                      ? null
-                      : context.theme.hintColor.withOpacity(.7),
-                  fontWeight: FontWeight.w400,
-                  fontSize: 22),
+              style: TextStyle(
+                color: widget.enabled
+                    ? onSurface
+                    : onSurface.withValues(alpha: 0.5),
+                fontWeight: FontWeight.w500,
+                fontSize: 15.sp,
+              ),
               controller: widget.controller,
               validator: widget.validator,
               onFieldSubmitted: widget.onSubmitted,
               textInputAction: widget.textInputAction,
-              cursorColor: context.primaryColor,
+              cursorColor: MyColor.accentBlue,
               enabled: widget.enabled,
               readOnly: widget.readOnly,
               inputFormatters: widget.inputFormatter != null
                   ? [widget.inputFormatter!]
                   : widget.keyboardType == TextInputType.number
-                  ? !widget.hasPoint
-                  ? [FilteringTextInputFormatter.digitsOnly]
-                  : [
-                FilteringTextInputFormatter.allow(
-                    RegExp(r'^\d+\.?\d{0,2}')),
-              ]
-                  : null,
+                      ? !widget.hasPoint
+                          ? [FilteringTextInputFormatter.digitsOnly]
+                          : [
+                              FilteringTextInputFormatter.allow(
+                                RegExp(r'^\d+\.?\d{0,2}'),
+                              ),
+                            ]
+                      : null,
               keyboardType: widget.keyboardType,
               maxLines: widget.maxLines,
               onChanged: widget.onChanged,
@@ -150,100 +168,91 @@ class _MainTextFieldState extends State<MainTextField>
               autocorrect: !widget.isPassword,
               autovalidateMode: widget.autovalidateMode,
               textAlign: widget.textAlign,
-              onTap: () {
-                if (widget.controller != null &&
-                    widget.controller!.text.isEmpty) {
-                  final lastSelectionPosition = TextSelection.fromPosition(
-                    TextPosition(offset: widget.controller!.text.length - 1),
-                  );
-
-                  final afterLastSelectionPosition = TextSelection.fromPosition(
-                    TextPosition(offset: widget.controller!.text.length),
-                  );
-
-                  if (widget.controller!.selection == lastSelectionPosition) {
-                    widget.controller!.selection = afterLastSelectionPosition;
-                  }
-                }
-              },
               obscuringCharacter: '*',
               decoration: InputDecoration(
-                contentPadding: widget.contentPadding,
-
+                contentPadding: widget.contentPadding ??
+                    EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
                 floatingLabelBehavior: FloatingLabelBehavior.always,
-
-                label: widget.label == null ? null : Text(widget.label!),
+                label: widget.label == null
+                    ? null
+                    : Text(
+                        widget.label!,
+                        style: TextStyle(
+                          color: MyColor.textSecondary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                 filled: true,
                 hintText: widget.hint,
                 labelStyle: widget.hintTextStyle ??
-                    context.textTheme.titleMedium?.copyWith(
-                        color: context.theme.hintColor,
-                        fontWeight: FontWeight.bold),
-                fillColor: widget.fillColor ??
-                    context.theme.colorScheme.primary.withAlpha(100),
-                focusColor: context.theme.primaryColor,
+                    TextStyle(
+                      color: MyColor.textSecondary,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14.sp,
+                    ),
+                fillColor: widget.fillColor ?? defaultFillColor,
                 hintStyle: widget.hintTextStyle ??
-                    context.textTheme.bodyMedium!.copyWith(
-                        color: context.theme.hintColor.withOpacity(.2),
-                        fontWeight: FontWeight.w400,
-                        fontSize: widget.hintSize ?? 16),
-
+                    TextStyle(
+                      color: MyColor.textSecondary,
+                      fontWeight: FontWeight.w400,
+                      fontSize: widget.hintSize ?? 14.sp,
+                    ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: widget.borderRadius ?? BorderRadius.circular(8),
+                  borderRadius: widget.borderRadius ?? BorderRadius.circular(14.r),
                   borderSide: BorderSide(
-                      color: widget.borderColor ??
-                          context.theme.hintColor.withOpacity(.2)),
+                    color: widget.borderColor ??
+                        Theme.of(context).dividerColor.withValues(alpha: 0.2),
+                  ),
                 ),
-
                 errorStyle: context.textTheme.labelSmall
                     ?.copyWith(color: context.theme.colorScheme.error),
                 disabledBorder: OutlineInputBorder(
-                  borderRadius: widget.borderRadius ?? BorderRadius.circular(8),
+                  borderRadius: widget.borderRadius ?? BorderRadius.circular(14.r),
                   borderSide: BorderSide(
                     color: widget.error
                         ? context.theme.colorScheme.error
                         : widget.borderColor ??
-                        context.theme.hintColor.withOpacity(.2),
+                            Theme.of(context).dividerColor.withValues(alpha: 0.2),
                   ),
                 ),
-
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: widget.borderRadius ?? BorderRadius.circular(8),
+                  borderRadius: widget.borderRadius ?? BorderRadius.circular(14.r),
                   borderSide: BorderSide(
-                      color: widget.borderColor ??
-                          context.theme.hintColor.withOpacity(.2)),
+                    color: widget.borderColor ?? MyColor.accentBlue,
+                    width: 1.5,
+                  ),
                 ),
-                // constraints: BoxConstraints(
-                //     maxHeight: widget.height ?? double.infinity,
-                //     maxWidth: widget.width ?? double.infinity),
                 border: OutlineInputBorder(
-                  borderRadius: widget.borderRadius ?? BorderRadius.circular(8),
+                  borderRadius: widget.borderRadius ?? BorderRadius.circular(14.r),
                   borderSide: BorderSide(
-                      color: widget.borderColor ?? context.theme.hintColor),
+                    color: widget.borderColor ?? Theme.of(context).dividerColor,
+                  ),
                 ),
-
                 prefixIcon: widget.prefixIcon,
                 prefixIconConstraints: widget.smallSuffixIcon
                     ? BoxConstraints(maxWidth: .15.sw)
                     : null,
-
                 suffixIcon: widget.isPassword
-                    ? (!obsecureValue
-                    ? Icon(Icons.visibility)
-                    : Icon(Icons.visibility_off_rounded))
-                    .animate(key: UniqueKey())
-                    .animationSwitch()
-                    .onTap(() {
-                  _obscure.value = !obsecureValue;
-                })
+                    ? Icon(
+                        !obsecureValue
+                            ? Icons.visibility_rounded
+                            : Icons.visibility_off_rounded,
+                        color: onSurface.withValues(alpha: 0.6),
+                      )
+                        .animate(key: UniqueKey())
+                        .animationSwitch()
+                        .onTap(() {
+                        _obscure.value = !obsecureValue;
+                      })
                     : widget.suffixIcon,
                 suffixIconConstraints: widget.smallSuffixIcon
                     ? BoxConstraints(maxWidth: .15.sw)
                     : null,
-                // contentPadding: widget.maxLines != 1 ? null : const EdgeInsets.symmetric(horizontal: 16.0),
               ),
             );
-          }),
-    ]);
+          },
+        ),
+      ],
+    );
   }
 }

@@ -13,20 +13,23 @@ class CarSpecsGridWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(child: _buildSpecCard(Icons.settings, "Transmission", transmission)),
+        Expanded(child: _buildSpecCard(context, Icons.settings, "Transmission", transmission)),
         const SizedBox(width: 12),
-        Expanded(child: _buildSpecCard(Icons.local_gas_station, "Fuel Type", "Gasoline")),
+        Expanded(child: _buildSpecCard(context, Icons.local_gas_station, "Fuel Type", "Gasoline")),
         const SizedBox(width: 12),
-        Expanded(child: _buildSpecCard(Icons.airline_seat_recline_normal, "Capacity", "4 Persons")),
+        Expanded(child: _buildSpecCard(context, Icons.airline_seat_recline_normal, "Capacity", "4 Persons")),
       ],
     );
   }
 
-  Widget _buildSpecCard(IconData icon, String title, String value) {
+  Widget _buildSpecCard(BuildContext context, IconData icon, String title, String value) {
+    final surfaceColor = Theme.of(context).colorScheme.surface;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
       decoration: BoxDecoration(
-        color: MyColor.cardColor,
+        color: surfaceColor,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -46,7 +49,7 @@ class CarSpecsGridWidget extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             value,
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: MyColor.textPrimary),
+            style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: onSurface),
             textAlign: TextAlign.center,
           ),
         ],

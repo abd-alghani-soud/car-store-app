@@ -4,6 +4,7 @@ import 'package:car_store_app/core/route/app_route.dart';
 import 'package:car_store_app/features/auth/presentation/widgets/login_form_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginPageBody extends StatelessWidget {
@@ -58,6 +59,6 @@ class LoginPageBody extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ).animate().fadeIn(duration: 400.ms, curve: Curves.easeOut).slideY(begin: 0.05, end: 0);
   }
 }

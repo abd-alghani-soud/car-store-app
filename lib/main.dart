@@ -1,6 +1,9 @@
+import 'package:car_store_app/core/cubit/theme_cubit.dart';
+import 'package:car_store_app/core/utils/theme/light/light_theme.dart';
 import 'package:car_store_app/core/services/dependecies.dart';
 import 'package:car_store_app/core/services/shared_preferences_service.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'core/route/app_route.dart';
 
@@ -21,9 +24,18 @@ class MyApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
-        return MaterialApp.router(
-          debugShowCheckedModeBanner: false,
-          routerConfig: AppRoute.router,
+        return BlocBuilder<ThemeCubit, ThemeState>(
+          bloc: getIt<ThemeCubit>(),
+          builder: (context, themeState) {
+            final bool isDark = themeState is DarkTheme;
+            return MaterialApp.router(
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.light(isArabic: false),
+              darkTheme: AppTheme.dark(isArabic: false),
+              themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
+              routerConfig: AppRoute.router,
+            );
+          },
         );
       },
     );

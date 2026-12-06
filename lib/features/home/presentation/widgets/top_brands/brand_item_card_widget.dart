@@ -11,10 +11,13 @@ class BrandItemCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final surfaceColor = Theme.of(context).colorScheme.surface;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: MyColor.cardColor,
+        color: surfaceColor,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
@@ -42,10 +45,10 @@ class BrandItemCardWidget extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             brand["name"],
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: MyColor.textPrimary,
+              color: onSurface,
             ),
           ),
           const SizedBox(height: 4),

@@ -28,17 +28,21 @@ class EmptyCacheFailure extends Failure {
 
 /// Helper function to sanitize raw database/system/backend exception dumps
 String _sanitizeErrorMessage(String rawMessage) {
-  if (rawMessage.contains('Microsoft.Data.SqlClient') ||
-      rawMessage.contains('SqlException') ||
-      rawMessage.contains('REFERENCE constraint') ||
-      rawMessage.contains('FOREIGN KEY') ||
-      rawMessage.contains('FK_')) {
-    return 'Operation failed: This item has related active records (such as orders or favorites).';
+  final lower = rawMessage.toLowerCase();
+
+  if (lower.contains('microsoft') ||
+      lower.contains('sqlclient') ||
+      lower.contains('sqlexception') ||
+      lower.contains('reference constraint') ||
+      lower.contains('foreign key') ||
+      lower.contains('fk_') ||
+      lower.contains('sql')) {
+    return 'Cannot delete account: You have active orders or saved favorites linked to your account.';
   }
 
-  if (rawMessage.contains('System.Exception') ||
-      rawMessage.contains('NullReferenceException') ||
-      rawMessage.contains('DbContext')) {
+  if (lower.contains('system.exception') ||
+      lower.contains('nullreferenceexception') ||
+      lower.contains('dbcontext')) {
     return 'An internal server error occurred. Please try again later.';
   }
 

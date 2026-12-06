@@ -4,6 +4,7 @@ import 'package:car_store_app/core/services/dependecies.dart';
 import 'package:car_store_app/features/favorites/presentation/bloc/favorite_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 
 class CarCardWidget extends StatelessWidget {
@@ -23,6 +24,8 @@ class CarCardWidget extends StatelessWidget {
     final int carId = car["id"] ?? 0;
     final String imagePath = car["image"] ?? 'assets/images/random/ii.png';
     final bool isNetworkImage = imagePath.startsWith('http');
+    final surfaceColor = Theme.of(context).colorScheme.surface;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
 
     return GestureDetector(
       onTap: () {
@@ -32,7 +35,7 @@ class CarCardWidget extends StatelessWidget {
         margin: margin ?? const EdgeInsets.only(bottom: 16),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: MyColor.cardColor,
+          color: surfaceColor,
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
@@ -93,6 +96,11 @@ class CarCardWidget extends StatelessWidget {
                           isFav ? Icons.favorite : Icons.favorite_border,
                           color: isFav ? Colors.red : MyColor.accentBlue,
                           size: 20,
+                        ).animate(key: ValueKey(isFav)).scale(
+                          begin: const Offset(0.5, 0.5),
+                          end: const Offset(1, 1),
+                          duration: 300.ms,
+                          curve: Curves.elasticOut,
                         ),
                       ),
                     );
@@ -106,10 +114,10 @@ class CarCardWidget extends StatelessWidget {
               children: [
                 Text(
                   car["name"] ?? "",
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: MyColor.textPrimary,
+                    color: onSurface,
                   ),
                 ),
                 Text(
@@ -132,10 +140,10 @@ class CarCardWidget extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       "${car["rating"] ?? 4.8}",
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 13,
-                        color: MyColor.textPrimary,
+                        color: onSurface,
                       ),
                     ),
                     const SizedBox(width: 4),
@@ -174,6 +182,6 @@ class CarCardWidget extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ).animate().fadeIn(duration: 400.ms, curve: Curves.easeOut).slideY(begin: 0.08, end: 0, curve: Curves.easeOut);
   }
 }

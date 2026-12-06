@@ -17,23 +17,39 @@ class CustomDateTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: Colors.grey.shade300),
+    final surfaceColor = Theme.of(context).colorScheme.surface;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final dividerColor = Theme.of(context).dividerColor;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: surfaceColor,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: dividerColor),
       ),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
-      subtitle: Text(
-        subtitle,
-        style: TextStyle(
-          color: subtitle.contains("click")
-              ? MyColor.textSecondary
-              : MyColor.accentBlue,
-          fontWeight: FontWeight.bold,
+      child: ListTile(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
         ),
+        title: Text(
+          title,
+          style: TextStyle(
+            fontWeight: FontWeight.w500,
+            color: onSurface,
+          ),
+        ),
+        subtitle: Text(
+          subtitle,
+          style: TextStyle(
+            color: subtitle.contains("click")
+                ? MyColor.textSecondary
+                : MyColor.accentBlue,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        trailing: Icon(icon, color: MyColor.accentBlue),
+        onTap: onTap,
       ),
-      trailing: Icon(icon, color: Colors.blue),
-      onTap: onTap,
     );
   }
 }

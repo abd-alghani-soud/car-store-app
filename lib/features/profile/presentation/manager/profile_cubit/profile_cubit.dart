@@ -122,7 +122,6 @@ class ProfileCubit extends Cubit<ProfileState> {
     final result = await deleteAccountUseCase.call();
     result.fold(
       (failure) {
-        // print('ffffffffffffffffffffff $failure');
         emit(
           state.copyWith(
             deleteAccountStatus: StatusEnum.failure,

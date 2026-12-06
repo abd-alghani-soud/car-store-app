@@ -1,4 +1,5 @@
 import 'package:car_store_app/core/component/function/show_snackbar.dart';
+import 'package:car_store_app/core/cubit/theme_cubit.dart';
 import 'package:car_store_app/core/enums/status_enum.dart';
 import 'package:car_store_app/core/route/app_route.dart';
 import 'package:car_store_app/core/services/dependecies.dart';
@@ -72,6 +73,7 @@ class ProfilePageBody extends StatelessWidget {
 
         if (state.getProfileStatus == StatusEnum.success) {
           final isDeleting = state.deleteAccountStatus == StatusEnum.loading;
+          final onSurface = Theme.of(context).colorScheme.onSurface;
 
           return Stack(
             children: [
@@ -98,8 +100,8 @@ class ProfilePageBody extends StatelessWidget {
                         const SizedBox(height: 14),
                         Text(
                           state.profileInformation?.fullName ?? '',
-                          style: const TextStyle(
-                            color: MyColor.textPrimary,
+                          style: TextStyle(
+                            color: onSurface,
                             fontSize: 22,
                             fontWeight: FontWeight.w600,
                           ),
@@ -131,6 +133,94 @@ class ProfilePageBody extends StatelessWidget {
                         if (update == true && context.mounted) {
                           getIt<ProfileCubit>().getProfile();
                         }
+                      },
+                    ),
+                    const SizedBox(height: 16),
+                    BlocBuilder<ThemeCubit, ThemeState>(
+                      bloc: getIt<ThemeCubit>(),
+                      builder: (context, themeState) {
+                        final bool isDark = themeState is DarkTheme;
+                        final surfaceColor = Theme.of(context).colorScheme.surface;
+                        final textColor = Theme.of(context).colorScheme.onSurface;
+
+                        return Material(
+                          color: surfaceColor,
+                          borderRadius: BorderRadius.circular(18),
+                          elevation: 1,
+                          shadowColor: Colors.black.withOpacity(0.04),
+                          child: InkWell(
+                            onTap: () {
+                              getIt<ThemeCubit>().toggleTheme();
+                            },
+                            borderRadius: BorderRadius.circular(18),
+                            child: Container(
+                              width: double.infinity,
+                              height: 64,
+                              padding: const EdgeInsets.symmetric(horizontal: 18),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Row(
+                                    children: [
+                                      AnimatedContainer(
+                                        duration: const Duration(milliseconds: 300),
+                                        padding: const EdgeInsets.all(8),
+                                        decoration: BoxDecoration(
+                                          color: isDark
+                                              ? MyColor.accentBlue.withOpacity(0.2)
+                                              : Colors.amber.withOpacity(0.2),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Icon(
+                                          isDark
+                                              ? Icons.nightlight_round
+                                              : Icons.wb_sunny_rounded,
+                                          color: isDark
+                                              ? MyColor.accentCyan
+                                              : Colors.amber,
+                                          size: 20,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 14),
+                                      Column(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'App Theme',
+                                            style: TextStyle(
+                                              color: textColor,
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            isDark ? 'Dark Mode' : 'Light Mode',
+                                            style: const TextStyle(
+                                              color: MyColor.textSecondary,
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                  Switch.adaptive(
+                                    value: isDark,
+                                    activeThumbColor: MyColor.accentBlue,
+                                    activeTrackColor: MyColor.accentBlue.withOpacity(0.3),
+                                    inactiveThumbColor: Colors.amber,
+                                    inactiveTrackColor: Colors.amber.withOpacity(0.2),
+                                    onChanged: (val) {
+                                      getIt<ThemeCubit>().toggleTheme();
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
                       },
                     ),
                     const SizedBox(height: 16),

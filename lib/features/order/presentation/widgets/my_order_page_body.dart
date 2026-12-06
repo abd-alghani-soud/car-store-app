@@ -1,5 +1,4 @@
 import 'package:car_store_app/core/component/function/show_snackbar.dart';
-import 'package:car_store_app/core/constants/my_color.dart';
 import 'package:car_store_app/core/enums/status_enum.dart';
 import 'package:car_store_app/core/widgets/loading_widget.dart';
 import 'package:car_store_app/features/order/presentation/manager/order_cubit/order_cubit.dart';
@@ -27,6 +26,8 @@ class _MyOrderPageBodyState extends State<MyOrderPageBody> {
 
   @override
   Widget build(BuildContext context) {
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+
     return BlocConsumer<OrderCubit, OrderState>(
       bloc: _orderCubit,
       listener: (context, state) {
@@ -67,12 +68,12 @@ class _MyOrderPageBodyState extends State<MyOrderPageBody> {
             return Center(
               child: Text(
                 'You have not placed any orders yet !',
-                style: TextStyle(color: MyColor.textPrimary, fontSize: 18),
+                style: TextStyle(color: onSurface, fontSize: 16, fontWeight: FontWeight.w500),
               ),
             );
           }
           return ListView.builder(
-            padding: EdgeInsets.all(16),
+            padding: const EdgeInsets.all(16),
             itemCount: activeOrders.length,
             itemBuilder: (context, index) {
               return OrderCardWidget(
@@ -85,9 +86,9 @@ class _MyOrderPageBodyState extends State<MyOrderPageBody> {
           );
         }
         if (state.getMyOrderStatus == StatusEnum.loading) {
-          return LoadingWidget();
+          return const LoadingWidget();
         }
-        return SizedBox(height: 400);
+        return const SizedBox(height: 400);
       },
     );
   }

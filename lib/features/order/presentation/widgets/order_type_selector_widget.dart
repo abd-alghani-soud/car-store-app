@@ -27,6 +27,10 @@ class OrderTypeSelectorWidget extends StatelessWidget {
 
   Widget _buildTypeButton(BuildContext context, OrderType type, String title) {
     final isSelected = selectedType == type;
+    final surfaceColor = Theme.of(context).colorScheme.surface;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final dividerColor = Theme.of(context).dividerColor;
+
     return Expanded(
       child: GestureDetector(
         onTap: () => onTypeSelected(type),
@@ -34,10 +38,10 @@ class OrderTypeSelectorWidget extends StatelessWidget {
           duration: const Duration(milliseconds: 250),
           padding: const EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(
-            color: isSelected ? MyColor.accentBlue : Colors.white,
+            color: isSelected ? MyColor.accentBlue : surfaceColor,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: isSelected ? MyColor.accentBlue : Colors.grey.shade300,
+              color: isSelected ? MyColor.accentBlue : dividerColor,
             ),
             boxShadow: isSelected
                 ? [
@@ -53,7 +57,7 @@ class OrderTypeSelectorWidget extends StatelessWidget {
             child: Text(
               title,
               style: TextStyle(
-                color: isSelected ? Colors.white : Colors.black87,
+                color: isSelected ? Colors.white : onSurface,
                 fontWeight: FontWeight.bold,
               ),
             ),

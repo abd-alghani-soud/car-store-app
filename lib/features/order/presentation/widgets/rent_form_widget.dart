@@ -63,6 +63,9 @@ class _RentFormWidgetState extends State<RentFormWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final inputBg = Theme.of(context).inputDecorationTheme.fillColor ?? MyColor.inputFill;
+
     return BlocListener<OrderCubit, OrderState>(
       bloc: widget.orderCubit,
       listenWhen: (previous, current) {
@@ -93,12 +96,12 @@ class _RentFormWidgetState extends State<RentFormWidget> {
       },
       child: ListView(
         children: [
-          const Text(
+          Text(
             "Rent details",
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: MyColor.textPrimary,
+              color: onSurface,
             ),
           ),
           const SizedBox(height: 16),
@@ -112,7 +115,7 @@ class _RentFormWidgetState extends State<RentFormWidget> {
             controller: _notesController,
             label: 'Notes user',
             hint: '(Optional)',
-            fillColor: MyColor.inputFill,
+            fillColor: inputBg,
             borderColor: MyColor.primaryColor,
           ),
           const SizedBox(height: 24),

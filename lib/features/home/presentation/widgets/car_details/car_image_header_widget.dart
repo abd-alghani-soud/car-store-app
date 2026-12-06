@@ -1,4 +1,3 @@
-import 'package:car_store_app/core/constants/my_color.dart';
 import 'package:flutter/material.dart';
 
 class CarImageHeaderWidget extends StatelessWidget {
@@ -12,12 +11,13 @@ class CarImageHeaderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isNetworkImage = imagePath.startsWith('http');
+    final surfaceColor = Theme.of(context).colorScheme.surface;
 
     return Container(
       height: 220,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: MyColor.cardColor,
+        color: surfaceColor,
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(

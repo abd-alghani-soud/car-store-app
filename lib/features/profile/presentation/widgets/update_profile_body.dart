@@ -97,8 +97,6 @@ class _UpdateProfileBodyState extends State<UpdateProfileBody> {
               const SizedBox(height: 120),
               MainTextField(
                 controller: _fullNameController,
-                fillColor: MyColor.inputFill,
-                borderColor: MyColor.primaryColor,
                 hint: 'Full Name',
               ),
               const SizedBox(height: 16),
@@ -109,15 +107,11 @@ class _UpdateProfileBodyState extends State<UpdateProfileBody> {
                   return validateNumber(value);
                 },
                 keyboardType: TextInputType.number,
-                fillColor: MyColor.inputFill,
-                borderColor: MyColor.primaryColor,
                 hint: 'Phone Number',
               ),
               const SizedBox(height: 16),
               MainTextField(
                 controller: _addressController,
-                fillColor: MyColor.inputFill,
-                borderColor: MyColor.primaryColor,
                 hint: 'Address',
               ),
               const SizedBox(height: 32),

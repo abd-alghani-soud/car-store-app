@@ -141,17 +141,19 @@ class OrderCubit extends Cubit<OrderState> {
         );
       },
       (orders) async {
-        for (var order in orders) {
-          final carResult = await getIt<GetCarByIdUsecase>()(order.carId);
-          carResult.fold(
-            (l) {
-              order.carName = 'unKnown car';
-            },
-            (r) {
-              order.carName = r.name;
-            },
-          );
-        }
+        await Future.wait(
+          orders.map((order) async {
+            final carResult = await getIt<GetCarByIdUsecase>()(order.carId);
+            carResult.fold(
+              (l) {
+                order.carName = 'Unknown car';
+              },
+              (r) {
+                order.carName = r.name;
+              },
+            );
+          }),
+        );
         emit(
           state.copyWith(
             getMyOrderStatus: StatusEnum.success,

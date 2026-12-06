@@ -6,6 +6,9 @@ class CustomAppbarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final surfaceColor = Theme.of(context).colorScheme.surface;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -14,7 +17,7 @@ class CustomAppbarWidget extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: MyColor.cardColor,
+                color: surfaceColor,
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
@@ -24,27 +27,27 @@ class CustomAppbarWidget extends StatelessWidget {
                   ),
                 ],
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.location_on_outlined,
-                color: MyColor.primaryColor,
+                color: onSurface,
                 size: 20,
               ),
             ),
             const SizedBox(width: 12),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                Text(
+              children: [
+                const Text(
                   "Your location",
                   style: TextStyle(color: MyColor.textSecondary, fontSize: 12),
                 ),
-                SizedBox(height: 2),
+                const SizedBox(height: 2),
                 Text(
                   "Norvey, USA",
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 15,
-                    color: MyColor.textPrimary,
+                    color: onSurface,
                   ),
                 ),
               ],

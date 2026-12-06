@@ -1,4 +1,3 @@
-import 'package:car_store_app/core/constants/my_color.dart';
 import 'package:car_store_app/core/services/dependecies.dart';
 import 'package:car_store_app/features/profile/presentation/manager/profile_cubit/profile_cubit.dart';
 import 'package:car_store_app/features/profile/presentation/widgets/profile_page_body.dart';
@@ -20,8 +19,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: MyColor.background,
+    return const Scaffold(
       body: ProfilePageBody(),
     );
   }

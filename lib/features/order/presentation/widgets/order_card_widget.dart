@@ -29,16 +29,18 @@ class OrderCardWidget extends StatelessWidget {
         statusColor = Colors.blue;
     }
 
+    final surfaceColor = Theme.of(context).colorScheme.surface;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: surfaceColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.grey.shade200),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.shade100,
+            color: Colors.black.withOpacity(0.04),
             blurRadius: 6,
             offset: const Offset(0, 3),
           ),
@@ -52,10 +54,10 @@ class OrderCardWidget extends StatelessWidget {
             children: [
               Text(
                 order!.carName!,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: MyColor.textPrimary,
+                  color: onSurface,
                 ),
               ),
               Container(
@@ -81,12 +83,12 @@ class OrderCardWidget extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             "Type: ${order?.orderType}",
-            style: TextStyle(color: MyColor.textSecondary, fontSize: 13),
+            style: const TextStyle(color: MyColor.textSecondary, fontSize: 13),
           ),
           const SizedBox(height: 4),
           Text(
             "Date: ${order?.createdAt}",
-            style: TextStyle(color: MyColor.textSecondary, fontSize: 13),
+            style: const TextStyle(color: MyColor.textSecondary, fontSize: 13),
           ),
           const Divider(height: 20),
           Row(
@@ -108,7 +110,7 @@ class OrderCardWidget extends StatelessWidget {
                         style: TextStyle(color: Colors.red),
                       ),
                     )
-                  : SizedBox(),
+                  : const SizedBox(),
             ],
           ),
         ],

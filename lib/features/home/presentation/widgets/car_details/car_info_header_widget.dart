@@ -15,6 +15,8 @@ class CarInfoHeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -32,10 +34,10 @@ class CarInfoHeaderWidget extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               name,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
-                color: MyColor.textPrimary,
+                color: onSurface,
               ),
             ),
           ],
@@ -52,10 +54,10 @@ class CarInfoHeaderWidget extends StatelessWidget {
               const SizedBox(width: 4),
               Text(
                 "$rating",
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
-                  color: MyColor.textPrimary,
+                  color: onSurface,
                 ),
               ),
             ],

@@ -6,6 +6,7 @@ import 'package:car_store_app/features/favorites/presentation/bloc/favorite_bloc
 import 'package:car_store_app/features/home/presentation/widgets/car_details/car_details_body_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 
 class CarDetailsPage extends StatelessWidget {
@@ -19,29 +20,19 @@ class CarDetailsPage extends StatelessWidget {
     final String name = carData["name"] ?? "Maserati 867";
     final num rawPrice = carData["price"] ?? 54;
     final int price = rawPrice.toInt();
+    final surfaceColor = Theme.of(context).colorScheme.surface;
 
     return Scaffold(
-      backgroundColor: MyColor.background,
       appBar: AppBar(
-        backgroundColor: MyColor.cardColor,
-        elevation: 0,
         centerTitle: true,
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back_ios_new,
-            color: MyColor.textPrimary,
             size: 18,
           ),
           onPressed: () => context.pop(),
         ),
-        title: Text(
-          name,
-          style: const TextStyle(
-            color: MyColor.textPrimary,
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
-          ),
-        ),
+        title: Text(name),
         actions: [
           BlocBuilder<FavoriteBloc, FavoriteState>(
             bloc: getIt<FavoriteBloc>(),
@@ -53,6 +44,11 @@ class CarDetailsPage extends StatelessWidget {
                 icon: Icon(
                   isFav ? Icons.favorite : Icons.favorite_border,
                   color: isFav ? Colors.red : MyColor.accentBlue,
+                ).animate(key: ValueKey(isFav)).scale(
+                  begin: const Offset(0.5, 0.5),
+                  end: const Offset(1, 1),
+                  duration: 300.ms,
+                  curve: Curves.elasticOut,
                 ),
                 onPressed: () {
                   if (carId > 0) {
@@ -69,7 +65,7 @@ class CarDetailsPage extends StatelessWidget {
       bottomNavigationBar: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: MyColor.cardColor,
+          color: surfaceColor,
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.05),
@@ -117,8 +113,10 @@ class CarDetailsPage extends StatelessWidget {
               width: 160,
               child: MainButton(
                 text: "Book Now",
+                color: MyColor.accentBlue,
+                textColor: Colors.white,
                 onPressed: () {
-                  GoRouter.of(context).push(AppRoute.kOrdersPage,extra:carData["carId"]);
+                  GoRouter.of(context).push(AppRoute.kOrdersPage, extra: carData["carId"]);
                 },
               ),
             ),

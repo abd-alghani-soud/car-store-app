@@ -6,6 +6,7 @@ import 'package:car_store_app/features/home/presentation/widgets/home/custom_car
 import 'package:car_store_app/features/home/presentation/widgets/home/custom_search_widget.dart';
 import 'package:car_store_app/features/home/presentation/widgets/home/top_brands_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 class HomeBodyWidget extends StatefulWidget {
   const HomeBodyWidget({super.key});
@@ -42,6 +43,6 @@ class _HomeBodyWidgetState extends State<HomeBodyWidget> {
           ],
         ),
       ),
-    );
+    ).animate().fadeIn(duration: 400.ms, curve: Curves.easeOut).slideY(begin: 0.05, end: 0);
   }
 }

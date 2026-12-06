@@ -1,4 +1,3 @@
-import 'package:car_store_app/core/constants/my_color.dart';
 import 'package:flutter/material.dart';
 
 class TopBrandItemWidget extends StatelessWidget {
@@ -11,6 +10,9 @@ class TopBrandItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final surfaceColor = Theme.of(context).colorScheme.surface;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+
     return Container(
       width: 75,
       margin: const EdgeInsets.only(right: 12),
@@ -19,7 +21,7 @@ class TopBrandItemWidget extends StatelessWidget {
         horizontal: 8,
       ),
       decoration: BoxDecoration(
-        color: MyColor.cardColor,
+        color: surfaceColor,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -37,16 +39,16 @@ class TopBrandItemWidget extends StatelessWidget {
               brand["image"] ?? "",
               fit: BoxFit.contain,
               errorBuilder: (context, error, stackTrace) =>
-                  const Icon(Icons.directions_car, size: 24, color: MyColor.primaryColor),
+                  Icon(Icons.directions_car, size: 24, color: onSurface),
             ),
           ),
           const SizedBox(height: 6),
           Text(
             brand["name"]!,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: MyColor.textPrimary,
+              color: onSurface,
             ),
           ),
         ],

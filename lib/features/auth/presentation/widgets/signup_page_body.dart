@@ -1,5 +1,6 @@
 import 'package:car_store_app/features/auth/presentation/widgets/signup_form_section.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/constants/my_color.dart';
 
@@ -52,6 +53,6 @@ class SignupPageBody extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ).animate().fadeIn(duration: 400.ms, curve: Curves.easeOut).slideY(begin: 0.05, end: 0);
   }
 }

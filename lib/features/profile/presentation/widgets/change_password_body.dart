@@ -49,8 +49,6 @@ class _ChangePasswordBodyState extends State<ChangePasswordBody> {
             validator: (value) {
               return validatePassword(value);
             },
-            fillColor: MyColor.inputFill,
-            borderColor: MyColor.primaryColor,
             hint: 'Old Password',
             isPassword: true,
           ),
@@ -60,8 +58,6 @@ class _ChangePasswordBodyState extends State<ChangePasswordBody> {
             validator: (value) {
               return validateNewPassword(value, _oldPasswordController.text);
             },
-            fillColor: MyColor.inputFill,
-            borderColor: MyColor.primaryColor,
             hint: 'New Password',
             isPassword: true,
           ),
@@ -74,8 +70,6 @@ class _ChangePasswordBodyState extends State<ChangePasswordBody> {
                 _newPasswordController.text,
               );
             },
-            fillColor: MyColor.inputFill,
-            borderColor: MyColor.primaryColor,
             hint: 'Confirm Password',
             isPassword: true,
           ),

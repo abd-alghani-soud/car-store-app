@@ -11,15 +11,17 @@ class CarDescriptionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           "Description",
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
-            color: MyColor.textPrimary,
+            color: onSurface,
           ),
         ),
         const SizedBox(height: 8),

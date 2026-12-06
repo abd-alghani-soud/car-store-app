@@ -37,3 +37,5 @@ flutter:
   assets:
     - assets/images/random/
     - assets/images/
+    - assets/images/onboarding/
+    - assets/images/logo/

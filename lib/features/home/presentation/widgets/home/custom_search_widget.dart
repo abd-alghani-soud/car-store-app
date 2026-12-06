@@ -7,10 +7,13 @@ class CustomSearchWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final surfaceColor = Theme.of(context).colorScheme.surface;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: MyColor.cardColor,
+        color: surfaceColor,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
@@ -23,16 +26,16 @@ class CustomSearchWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text.rich(
+          Text.rich(
             TextSpan(
               text: "Select or search your\n",
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w500,
-                color: MyColor.textPrimary,
+                color: onSurface,
                 height: 1.3,
               ),
-              children: [
+              children: const [
                 TextSpan(
                   text: "favourite vehicle",
                   style: TextStyle(
@@ -50,7 +53,7 @@ class CustomSearchWidget extends StatelessWidget {
               Expanded(
                 child: MainTextField(
                   hint: "Search",
-                  fillColor: MyColor.inputFill,
+                  fillColor: Theme.of(context).inputDecorationTheme.fillColor ?? MyColor.inputFill,
                   borderColor: Colors.transparent,
                   borderRadius: BorderRadius.circular(14),
                   prefixIcon: const Icon(Icons.search, color: MyColor.textSecondary, size: 20),
